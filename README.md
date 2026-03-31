@@ -1,4 +1,4 @@
-# 🤖 Examen Machine Learning | Mardi 31 mars 2026 | [ISPM](https://ispm-edu.com/)
+# 🤖 Morpion Multiplayer
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=00b4d8&height=200&section=header&text=Examen%20Machine%20Learning&fontSize=50&animation=fadeIn&fontAlignY=38" alt="Header Banner">
