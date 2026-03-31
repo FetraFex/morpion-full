@@ -1,0 +1,10 @@
+# .gitgnore
+
+# Environnement virtuel
+.venv/
+
+# Bytecode python
+__pycache__/
+node_modules/
+*.pyc
+*.pyo
