@@ -9,8 +9,8 @@ export const WINNING_COMBOS = [
   [2, 4, 6],
 ];
 
-export const API_BASE_URL = "http://127.0.0.1:8000";
-export const SOCKET_URL = "http://localhost:8001"; // Socket.IO server port
+export const API_BASE_URL = "https://morpion-full-python-server.onrender.com";
+export const SOCKET_URL = "https://morpion-full.onrender.com"; // Socket.IO server port
 
 export const POS_LABEL = [
   "Top Left",
