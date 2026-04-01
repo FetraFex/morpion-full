@@ -26,6 +26,11 @@ export default function OnlineGame({ mode, onBack }) {
   const boardRef = useRef(board);
   const gameIdRef = useRef(gameId);
   const myTurnRef = useRef(myTurn);
+  const mySymbolRef = useRef(mySymbol);
+
+  useEffect(() => {
+    mySymbolRef.current = mySymbol;
+  }, [mySymbol]);
 
   useEffect(() => {
     boardRef.current = board;
@@ -76,21 +81,17 @@ export default function OnlineGame({ mode, onBack }) {
       });
 
       socket.on("game_move", (data) => {
-        console.log("Game move received:", data);
-
-        // Update the board with the move
         const newBoard = [...boardRef.current];
         newBoard[data.position] = data.player;
         setBoard(newBoard);
         boardRef.current = newBoard;
 
-        // Check winner after the move
         const winner = checkWinner(newBoard);
         const isDraw = !winner && newBoard.every((cell) => cell !== null);
 
         if (winner) {
-          // If the move resulted in a win
-          if (winner.winner === mySymbol) {
+          if (winner.winner === mySymbolRef.current) {
+            // ← use ref
             setScores((s) => ({ ...s, me: s.me + 1 }));
             setConnectionError("You win! 🎉");
           } else {
@@ -107,20 +108,22 @@ export default function OnlineGame({ mode, onBack }) {
           setMyTurn(false);
           setTimeout(() => setConnectionError(""), 3000);
         } else {
-          if (data.player !== mySymbol) {
+          // Only give turn to the player who did NOT just move
+          if (data.player !== mySymbolRef.current) {
+            // ← use ref
             setMyTurn(true);
           }
         }
       });
 
       socket.on("game_over", (data) => {
-        console.log("Game over received:", data);
         setStatus("game_over");
         setMyTurn(false);
         if (data.winner) {
-          if (data.winner === mySymbol) {
+          if (data.winner === mySymbolRef.current) {
+            // ← use ref
             setScores((s) => ({ ...s, me: s.me + 1 }));
-            setConnectionError(`${data.winner_username} wins!`);
+            setConnectionError("You win! 🎉");
           } else {
             setScores((s) => ({ ...s, opp: s.opp + 1 }));
             setConnectionError(`${data.winner_username} wins!`);
